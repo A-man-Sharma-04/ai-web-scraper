@@ -9,7 +9,8 @@
     "dev:server": "node --watch server/index.js",
     "dev:client": "vite",
     "start": "node server/index.js",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "cheerio": "^1.0.0",
