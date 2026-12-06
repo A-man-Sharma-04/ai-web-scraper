@@ -2,7 +2,7 @@
 
 Paste any web page URL → the backend scrapes the page's main text → a **free** Groq LLM returns a short AI summary.
 
-> **Live demo:** _add your Vercel URL here after deploying — see [Deployment](#-deployment) below._
+> **Live demo:** **https://ai-web-scraper-client-six.vercel.app**
 
 ## ✨ Features
 
@@ -186,16 +186,16 @@ Covers the SSRF guard (private/metadata IPv4 and IPv6 ranges, protocol checks), 
 
 ## ▲ Deployment (Vercel)
 
-The repo deploys to Vercel as a **single project** — `vercel.json` builds the React client into static files (`dist/`) and exposes `api/summarize.js` as a serverless function at `/api/summarize`, so no CORS is needed in production.
+The repo deploys to Vercel as a **single project** — `vercel.json` builds the React client into static files (`dist/`) and exposes every file in `api/` as a serverless function (`/api/summarize`, `/api/modes`, `/api/health`), so no CORS is needed in production.
 
 1. Push the repo to GitHub (or fork it).
 2. Go to **https://vercel.com/new** and **Import** the repository.
-3. **Root Directory**: leave it as `./` (the project root). Vercel sometimes auto-detects `client/` as the root in monorepos — if you see that, set it back to `./`.
+3. **Root Directory**: leave it as `./` (the project root). Vercel sometimes auto-detects `client/` as the root in monorepos, and if that folder contains a `client/` subdirectory it will name the project `<repo>-client` — if you see that, set the root back to `./`.
 4. Under **Environment Variables**, add:
    - Name: `GROQ_API_KEY`
    - Value: your Groq key (`gsk_...`)
 5. Click **Deploy** — no other settings need changing.
-6. Your live URL (e.g. `https://ai-web-scraper-<your-name>.vercel.app`) appears when the build finishes. Add it to the *Live demo* line at the top of this README.
+6. Vercel redeploys automatically on every push to `main`.
 
 Already imported the project? Check **Settings → General → Root Directory** is `./`, then hit **Redeploy** on the latest deployment.
 
